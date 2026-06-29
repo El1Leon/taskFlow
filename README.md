@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskFlow
+
+TaskFlow is a full-stack to-do list app built with Next.js, Prisma, SQLite, and Tailwind CSS. It is designed as a focused productivity app with categories, priorities, due dates, and simple task filtering.
+
+## Features
+
+- Create and delete tasks
+- Mark tasks complete or incomplete
+- Organize tasks by category
+- Filter tasks by category or priority
+- Assign low, medium, or high priority
+- Add optional due dates
+- Separate pending and completed tasks
+- Persist data locally with SQLite and Prisma
+
+## Tech Stack
+
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Prisma
+- SQLite
 
 ## Getting Started
 
-First, run the development server:
+Use Node.js 22 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env` file in the project root:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+DATABASE_URL="file:./dev.db"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the database migration and start the dev server:
 
-## Learn More
+```bash
+npm run db:migrate
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open `http://localhost:3000` in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/app/          App routes, layout, and global styles
+src/actions/      Server actions for task and category operations
+src/components/   Reusable UI components
+src/lib/          Shared application utilities
+prisma/           Database schema and migrations
+```
 
-## Deploy on Vercel
+## Database
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app uses a local SQLite database for development. The `.env` file and database files are gitignored so they stay out of the repository.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To regenerate the Prisma client after schema changes without a migration:
+
+```bash
+npm run db:generate
+```
+
+## Planned Improvements
+
+- Edit existing tasks
+- Search tasks by title
+- Filter by completion status
+- Add task counts per category
+- Clear completed tasks
+- Add deployment-ready database configuration

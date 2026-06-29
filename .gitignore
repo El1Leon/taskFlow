@@ -33,9 +33,21 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local databases
+*.db
+*.sqlite
+*.sqlite3
+
 # vercel
 .vercel
+
+# AI assistant configuration
+.claude/
+CLAUDE.md
+AGENTS.md
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
