@@ -65,6 +65,12 @@ To regenerate the Prisma client after schema changes without a migration:
 npm run db:generate
 ```
 
+## AI-Assisted Development
+
+This project was built with [Claude Code](https://claude.ai/code), Anthropic's agentic coding tool. It demonstrates practical use of AI tooling in a real development workflow — not just code generation, but context management through `CLAUDE.md` and `AGENTS.md` files that instruct the agent how to work with this specific codebase.
+
+`AGENTS.md` includes a rule that tells the AI to check the installed Next.js documentation before writing code, guarding against the model relying on stale training data when APIs have changed.
+
 ## Planned Improvements
 
 - Edit existing tasks
